@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Student Excel Files</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    form {
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    input[type="file"],
+    select {
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 6px 15px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Upload Students Excel File</h2>
+
+  <form action="/api/students/upload" method="POST" enctype="multipart/form-data">
+    <label for="semester">Select Semester:</label><br>
+    <select name="semester" required>
+      <option value="">--Select--</option>
+      <option value="S2">S2</option>
+      <option value="S4">S4</option>
+      <option value="S6">S6</option>
+    </select><br><br>
+
+    <label for="file">Select Excel File:</label><br>
+    <input type="file" name="file" accept=".xlsx" required /><br><br>
+
+    <button type="submit">Upload</button>
+  </form>
+
+</body>
+</html>
